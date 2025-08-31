@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Maykon Anjos — Sites modernos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root{
+      --gold:#d4af37;
+      --bg:#000;
+      --text:#fff;
+      --muted:#a1a1aa;
+      --border:rgba(255,255,255,.12);
+      --veil:rgba(255,255,255,.06);
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1120px;margin:0 auto;padding:0 16px}
+
+    /* Header / Navbar */
+    header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{background:none;border:none;color:#fff;font-weight:800;letter-spacing:.18em;opacity:.9;cursor:pointer}
+    .links{display:none;gap:24px}
+    .nav a.link{color:rgba(255,255,255,.85);font-size:14px}
+    .nav a.link:hover{color:#fff}
+    .actions{display:flex;align-items:center;gap:8px}
+    .iconbtn{background:transparent;border:1px solid rgba(255,255,255,.12);color:#fff;padding:8px;border-radius:10px;cursor:pointer}
+    .hamb{display:inline-flex}
+    @media (min-width:768px){
+      .links{display:flex}
+      .hamb{display:none}
+    }
+
+    /* Mobile menu */
+    .mobile{display:none;padding:0 0 12px}
+    .mobile.show{display:grid;gap:8px}
+    .mobile .m-link{padding:10px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.12);text-align:left;color:rgba(255,255,255,.85)}
+    .mobile .m-link:hover{background:rgba(255,255,255,.08)}
+
+    /* Buttons & Cards */
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:10px 20px;border-radius:16px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.2s}
+    .btn:active{transform:scale(.98)}
+    .btn-primary{background:var(--gold);color:#000}
+    .btn-ghost{border:1px solid rgba(255,255,255,.18);background:transparent}
+    .btn-ghost:hover{background:rgba(255,255,255,.08)}
+    .card{border:1px solid var(--border);background:var(--veil);backdrop-filter:blur(8px);border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.28)}
+
+    /* Hero */
+    .hero{min-height:72vh;display:grid;place-items:center;padding:64px 0}
+    .kicker{display:inline-block;background:rgba(255,255,255,.1);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700;color:rgba(255,255,255,.9)}
+    .title{margin:14px auto 0;max-width:860px;text-align:center;font-size:40px;line-height:1.1;font-weight:900}
+    @media (min-width:640px){.title{font-size:56px}}
+    .gold{color:var(--gold)}
+    .sub{margin:14px auto 0;max-width:720px;text-align:center;color:rgba(255,255,255,.82);font-size:18px}
+
+    /* Sections */
+    section{padding:72px 0}
+    .section-title{text-align:center;margin-bottom:32px}
+    .section-title h2{font-size:32px;font-weight:800}
+    .section-title p{max-width:680px;margin:10px auto 0;color:var(--muted)}
+
+    /* Grids responsivos */
+    .grid{display:grid;gap:18px}
+    .g2{grid-template-columns:1fr}
+    .g3{grid-template-columns:1fr}
+    @media (min-width:768px){
+      .g2{grid-template-columns:1fr 1fr}
+      .g3{grid-template-columns:repeat(3,1fr)}
+    }
+
+    /* Listas */
+    ul.list{list-style:none;padding:0;margin:16px 0 0}
+    .list li{display:flex;align-items:center;gap:10px;margin:10px 0;color:rgba(255,255,255,.85)}
+    .dot{display:inline-block;width:6px;height:6px;border-radius:999px;background:var(--gold);margin-top:6px}
+
+    /* Footer */
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:center;color:rgba(255,255,255,.7);font-size:14px}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <button class="brand" onclick="scrollToId('inicio')">MAYKON ANJOS</button>
+
+        <nav class="links">
+          <a class="link" href="#inicio">Início</a>
+          <a class="link" href="#sobre">Sobre</a>
+          <a class="link" href="#servicos">Serviços</a>
+          <a class="link" href="#contato">Contato</a>
+        </nav>
+
+        <div class="actions">
+          <button class="iconbtn" title="Alternar tema" onclick="toggleTheme()">☀️</button>
+          <button class="iconbtn hamb" title="Menu" onclick="toggleMobile()">☰</button>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div id="mobile" class="mobile">
+        <a class="m-link" href="#inicio" onclick="closeMobile()">Início</a>
+        <a class="m-link" href="#sobre" onclick="closeMobile()">Sobre</a>
+        <a class="m-link" href="#servicos" onclick="closeMobile()">Serviços</a>
+        <a class="m-link" href="#contato" onclick="closeMobile()">Contato</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="inicio" class="hero">
+    <div class="container" style="text-align:center">
+      <span class="kicker">Sites modernos, rápidos e responsivos</span>
+      <h1 class="title">Desenvolvimento de <span class="gold">sites</span> por Maykon Anjos</h1>
+      <p class="sub">Crio sites bem estruturados, com atenção a desempenho e design.</p>
+      <!-- (sem botão de CTA aqui, conforme a sua alteração) -->
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre">
+    <div class="container">
+      <div class="section-title">
+        <h2>Sobre meu trabalho</h2>
+        <p>Atendo Ribeirão Preto · SP e remoto. Meu objetivo é entregar seu site rápido, bonito e pronto para divulgar.</p>
+      </div>
+
+      <div class="grid g3">
+        <div class="card" style="padding:24px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="gold">✔</span><strong>Performance e SEO</strong></div>
+          <p style="color:var(--muted);font-size:14px">Padrões modernos e boas práticas para seu site abrir rápido e aparecer melhor nas buscas.</p>
+        </div>
+
+        <div class="card" style="padding:24px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="gold">✔</span><strong>Layout responsivo</strong></div>
+          <p style="color:var(--muted);font-size:14px">Visual que se adapta a celular, tablet e computador sem perder qualidade.</p>
+        </div>
+
+        <div class="card" style="padding:24px">
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><span class="gold">✔</span><strong>Facilidade de uso</strong></div>
+          <p style="color:var(--muted);font-size:14px">Navegação simples e clara para o visitante encontrar o que precisa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços -->
+  <section id="servicos">
+    <div class="container">
+      <div class="section-title">
+        <h2>O que eu faço</h2>
+        <p>Escolha o formato ideal para o seu projeto.</p>
+      </div>
+
+      <div class="grid g3">
+        <div class="card" style="padding:24px">
+          <h3 style="font-size:20px;margin:0 0 10px">Criação de Sites</h3>
+          <ul class="list">
+            <li><span class="dot"></span><span>Código limpo e rápido</span></li>
+            <li><span class="dot"></span><span>Design responsivo</span></li>
+            <li><span class="dot"></span><span>SEO básico</span></li>
+          </ul>
+          <p style="margin-top:16px"><a class="btn btn-primary" href="#contato">Quero este</a></p>
+        </div>
+
+        <div class="card" style="padding:24px">
+          <h3 style="font-size:20px;margin:0 0 10px">Landing Pages</h3>
+          <ul class="list">
+            <li><span class="dot"></span><span>Foco em conversão</span></li>
+            <li><span class="dot"></span><span>Integração com WhatsApp</span></li>
+            <li><span class="dot"></span><span>Analytics</span></li>
+          </ul>
+          <p style="margin-top:16px"><a class="btn btn-primary" href="#contato">Quero este</a></p>
+        </div>
+
+        <div class="card" style="padding:24px">
+          <h3 style="font-size:20px;margin:0 0 10px">Ajustes e Suporte</h3>
+          <ul class="list">
+            <li><span class="dot"></span><span>Correções visuais</span></li>
+            <li><span class="dot"></span><span>Performance</span></li>
+          </ul>
+          <p style="margin-top:16px"><a class="btn btn-primary" href="#contato">Quero este</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contato -->
+  <section id="contato">
+    <div class="container">
+      <div class="section-title">
+        <h2>Entre em contato</h2>
+        <p class="muted">Siga nas redes sociais ou mande uma mensagem.</p>
+      </div>
+
+      <div class="grid g2">
+        <div class="card" style="padding:24px">
+          <h3 style="font-size:22px;margin:0 0 10px">Contatos</h3>
+          <ul class="list">
+            <li>📞 77 999630903</li>
+            <li>📧 <a href="mailto:mayconanjos783@gmail.com" style="color:var(--gold)">mayconanjos783@gmail.com</a></li>
+            <li>📍 Ribeirão Preto · SP</li>
+          </ul>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
+            <a class="btn btn-ghost" href="https://instagram.com/mj.anjosx" target="_blank" rel="noreferrer noopener">Instagram @mj.anjosx</a>
+            <a class="btn btn-ghost" href="https://wa.me/5577999630903" target="_blank" rel="noreferrer noopener">WhatsApp</a>
+            <a class="btn btn-ghost" href="mailto:mayconanjos783@gmail.com">E-mail</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    © <span id="year"></span> Maykon Anjos. Todos os direitos reservados.
+  </footer>
+
+  <script>
+    // Ano automático no rodapé
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll suave utilitário
+    function scrollToId(id){
+      const el = document.getElementById(id);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    // Menu mobile
+    const mobile = document.getElementById('mobile');
+    function toggleMobile(){ mobile.classList.toggle('show'); }
+    function closeMobile(){ mobile.classList.remove('show'); }
+
+    // Tema (apenas troca ícone; a página já está no tema escuro)
+    let light=false;
+    function toggleTheme(){
+      light = !light;
+      // Exemplo simples: inverter cores (opcional)
+      document.body.style.background = light ? '#fff' : 'var(--bg)';
+      document.body.style.color = light ? '#111' : 'var(--text)';
+    }
+  </script>
+</body>
+</html>
